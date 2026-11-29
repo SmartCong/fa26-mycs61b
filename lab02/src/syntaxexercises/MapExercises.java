@@ -35,6 +35,15 @@ public class MapExercises {
     /** Returns a map from each string in L to the number of times it appears in L. */
     public static Map<String, Integer> countWords(List<String> L) {
         // TODO
-        return null;
+        Map<String, Integer> counts = new HashMap<>();
+        for (String word : L) {
+            if (!counts.containsKey(word)) {
+                counts.put(word, 1);
+            } else {
+                int oldValue = counts.get(word);
+                counts.put(word, oldValue + 1);
+            }
+        }
+        return counts;
     }
 }
