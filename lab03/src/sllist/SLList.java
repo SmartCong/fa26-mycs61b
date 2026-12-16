@@ -1,5 +1,7 @@
 package sllist;
 
+import intlist.IntList;
+
 public class SLList {
     private class IntNode {
         public int item;
@@ -31,6 +33,15 @@ public class SLList {
      *  5 -> 6 -> 2 -> 10. */
     public void insert(int x, int position) {
         // TODO: Fill in this method
+        IntNode p = sentinel;
+        if (position > this.size) {
+            position = this.size;
+        }
+        for (int i = 0; i < position; i++) {
+            p = p.next;
+        }
+        p.next = new IntNode(x, p.next);
+        this.size += 1;
     }
 
     /** Returns the items of this list as an array (provided for testing). */
